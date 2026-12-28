@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Maydu</title>
+<meta name="claude:search" content="Maydu là mạng xã hội chỉ có video. Người dùng xem video ở trang chủ dạng lưới, mở trang xem để thích, bình luận, chia sẻ, đăng video bằng cách chọn tệp hoặc quay trực tiếp. Giao diện sáng tối, thanh công cụ dưới cùng, tương tự YouTube phiên bản di động.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f8f9fb;--card:#fff;--tx:#111827;--mu:#6b7280;--ac:#111827;--ac-tx:#fff;--bd:#e5e7eb;--hl:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#1a1d24;--tx:#f3f4f6;--mu:#9ca3af;--ac:#f3f4f6;--ac-tx:#111827;--bd:#2a2f3a}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#1a1d24;--tx:#f3f4f6;--mu:#9ca3af;--ac:#f3f4f6;--ac-tx:#111827;--bd:#2a2f3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:16px 14px 96px}
+h1,h2{margin:0}
+.brand{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--mu)}
+.hero{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:14px}
+.hero h1{font-size:22px}.hero p{margin:4px 0 0;color:var(--mu)}
+.btn{background:var(--ac);color:var(--ac-tx);border:0;border-radius:999px;padding:10px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.btn.block{width:100%;border-radius:14px;padding:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
+.tile video{display:block;width:100%;aspect-ratio:9/12;object-fit:cover;background:#000;pointer-events:none}
+.tile .m{padding:8px 10px}.tile .t{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{color:var(--mu);font-size:12.5px}
+.empty{text-align:center;color:var(--mu);padding:48px 16px}
+.watch video{width:100%;max-height:70vh;background:#000;border-radius:14px;display:block}
+.bar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.chip.on{color:var(--hl);border-color:var(--hl)}
+.cm{display:flex;gap:10px;margin:12px 0}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:#0ea5a4;color:#fff;display:grid;place-items:center;font-weight:700}
+.row{display:flex;gap:8px}
+input[type=text],textarea{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:12px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.back{background:none;border:0;color:var(--tx);font:600 15px inherit;font-family:inherit;padding:4px 0 12px;cursor:pointer}
+.pick{display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin:14px 0}
+.pick label{cursor:pointer}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px;display:flex;gap:6px;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+nav button{width:52px;height:46px;border-radius:999px;border:0;background:transparent;color:var(--mu);cursor:pointer;display:grid;place-items:center}
+nav button.on{background:var(--ac);color:var(--ac-tx)}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prof{text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:16px}
+.prof .av{width:72px;height:72px;font-size:28px;margin:0 auto 10px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav>
+<button id="n-home" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
+<button id="n-new" aria-label="Đăng video"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
+<button id="n-me" aria-label="Hồ sơ"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+</nav>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+let db, me='', view='home', cur=null, draft=null, urls={};
+// --- storage (IndexedDB for videos, localStorage for the name) ---
+function getName(){try{return localStorage.getItem('maydu-name')||''}catch(e){return ''}}
+function setName(n){try{localStorage.setItem('maydu-name',n)}catch(e){}}
+function open(){return new Promise(r=>{try{const q=indexedDB.open('maydu',1);q.onupgradeneeded=()=>q.result.createObjectStore('posts',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
+function all(){return new Promise(r=>{if(!db)return r(mem);const q=db.transaction('posts').objectStore('posts').getAll();q.onsuccess=()=>r(q.result.reverse());q.onerror=()=>r([])})}
+function put(p){return new Promise(r=>{if(!db){if(!p.id)p.id=Date.now();mem=mem.filter(x=>x.id!==p.id);mem.unshift(p);return r()}const q=db.transaction('posts','readwrite').objectStore('posts').put(p);q.onsuccess=()=>r();q.onerror=()=>r()})}
+function del(id){return new Promise(r=>{if(!db){mem=mem.filter(x=>x.id!==id);return r()}const q=db.transaction('posts','readwrite').objectStore('posts').delete(id);q.onsuccess=()=>r();q.onerror=()=>r()})}
+let mem=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const url=p=>urls[p.id]||(urls[p.id]=URL.createObjectURL(p.blob));
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'vừa xong':m<60?m+' phút trước':m<1440?Math.floor(m/60)+' giờ trước':Math.floor(m/1440)+' ngày trước'};
+function tab(v){view=v;['home','new','me'].forEach(k=>$('#n-'+k).classList.toggle('on',k===(v==='watch'?'home':v)));render()}
+$('#n-home').onclick=()=>tab('home');$('#n-new').onclick=()=>{draft={};tab('new')};$('#n-me').onclick=()=>tab('me');
+async function render(){
+  if(!me){app.innerHTML=`<div class="hero" style="display:block"><div class="brand">MAYDU</div><h1>Chào mừng!</h1><p>Nhập tên để bắt đầu xem và đăng video.</p><div style="margin-top:14px"><input type="text" id="nm" maxlength="24" placeholder="Tên của bạn"></div><div style="margin-top:10px"><button class="btn block" id="go">Vào Maydu</button></div></div>`;
+    $('#go').onclick=()=>{const v=$('#nm').value.trim();if(!v)return;me=v;setName(v);tab('home')};return}
+  const posts=await all();
+  if(view==='home'){
+    app.innerHTML=`<div class="hero"><div><div class="brand">MAYDU</div><h1>Xin chào, ${esc(me)}</h1><p>Xem cộng đồng đang chia sẻ gì.</p></div><button class="btn" id="pv">Đăng video</button></div>`+
+    (posts.length?`<div class="grid">${posts.map(p=>`<div class="tile" data-id="${p.id}"><video src="${url(p)}#t=0.5" preload="metadata" muted playsinline></video><div class="m"><div class="t">${esc(p.caption||'Video không tiêu đề')}</div><div class="sub">${esc(p.author)} · ${ago(p.created)}</div><div class="sub">♥ ${p.likes.length} · 💬 ${p.comments.length}</div></div></div>`).join('')}</div>`:`<div class="empty">Chưa có video nào.<br>Hãy là người đầu tiên đăng video!</div>`);
+    $('#pv').onclick=()=>{draft={};tab('new')};
+    app.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{cur=+t.dataset.id;tab('watch')});
+  }else if(view==='watch'){
+    const p=posts.find(x=>x.id===cur);if(!p){tab('home');return}
+    const liked=p.likes.includes(me);
+    app.innerHTML=`<button class="back" id="bk">← Quay lại</button><div class="watch"><video src="${url(p)}" controls autoplay playsinline></video></div>
+    <h2 style="font-size:18px;margin-top:12px">${esc(p.caption||'Video không tiêu đề')}</h2><div class="sub">${esc(p.author)} · ${ago(p.created)}</div>
+    <div class="bar"><button class="chip ${liked?'on':''}" id="lk">${liked?'♥':'♡'} ${p.likes.length}</button><button class="chip" id="sh">Chia sẻ</button>${p.author===me?'<button class="chip" id="dl">Xóa</button>':''}</div>
+    <h2 style="font-size:16px">${p.comments.length} bình luận</h2>
+    <div class="row" style="margin-top:10px"><input type="text" id="ci" maxlength="300" placeholder="Viết bình luận..."><button class="btn" id="cs">Gửi</button></div>
+    ${p.comments.map(c=>`<div class="cm"><div class="av">${esc(c.a[0].toUpperCase())}</div><div><b>${esc(c.a)}</b> <span class="sub">${ago(c.t)}</span><div>${esc(c.x)}</div></div></div>`).join('')}`;
+    $('#bk').onclick=()=>tab('home');
+    $('#lk').onclick=async()=>{p.likes=liked?p.likes.filter(n=>n!==me):[...p.likes,me];await put(p);render()};
+    $('#cs').onclick=async()=>{const v=$('#ci').value.trim();if(!v)return;p.comments.push({a:me,x:v,t:Date.now()});await put(p);render()};
+    $('#ci').onkeydown=e=>{if(e.key==='Enter')$('#cs').click()};
+    $('#sh').onclick=async()=>{const d={title:'Maydu',text:p.caption||'Video trên Maydu'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text);alert}}catch(e){}$('#sh').textContent='Đã chia sẻ'};
+    if($('#dl'))$('#dl').onclick=async()=>{if(!$('#dl').dataset.c){$('#dl').dataset.c=1;$('#dl').textContent='Bấm lần nữa để xóa';return}await del(p.id);tab('home')};
+  }else if(view==='new'){
+    app.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><button class="back" id="x" style="padding:0">✕</button><h2>Bài đăng mới</h2><span style="width:20px"></span></div>
+    <textarea id="cap" maxlength="200" placeholder="Thêm chú thích...">${esc(draft.caption||'')}</textarea>
+    <div class="pick"><label class="chip">🎬 Chọn video<input type="file" id="f1" accept="video/*" hidden></label><label class="chip">📷 Quay video<input type="file" id="f2" accept="video/*" capture="environment" hidden></label></div>
+    ${draft.blob?`<video src="${draft.u}" controls playsinline style="width:100%;max-height:50vh;border-radius:14px;background:#000"></video>`:''}
+    <div style="margin-top:16px"><button class="btn block" id="post">Đăng</button></div><div class="sub" id="er" style="margin-top:8px;color:var(--hl)"></div>`;
+    $('#x').onclick=()=>tab('home');
+    $('#cap').oninput=e=>draft.caption=e.target.value;
+    const pick=e=>{const f=e.target.files[0];if(!f)return;draft.caption=$('#cap').value;draft.blob=f;draft.u=URL.createObjectURL(f);render()};
+    $('#f1').onchange=pick;$('#f2').onchange=pick;
+    $('#post').onclick=async()=>{if(!draft.blob){$('#er').textContent='Hãy chọn hoặc quay một video trước.';return}
+      await put({caption:$('#cap').value.trim(),blob:draft.blob,author:me,created:Date.now(),likes:[],comments:[]});draft={};tab('home')};
+  }else{
+    const mine=posts.filter(p=>p.author===me);
+    app.innerHTML=`<h1 style="margin-bottom:12px">Hồ sơ</h1><div class="prof"><div class="av">${esc(me[0].toUpperCase())}</div><h2>${esc(me)}</h2><div class="sub">Bài đăng ở chế độ công khai</div><div style="margin-top:12px" class="row"><input type="text" id="nn" maxlength="24" value="${esc(me)}"><button class="btn ghost" id="sv">Đổi tên</button></div><div style="margin-top:12px"><button class="btn block" id="cp">+ Tạo bài đăng</button></div></div>
+    <h2 style="font-size:16px;margin-bottom:10px">Video của bạn · ${mine.length}</h2>`+(mine.length?`<div class="grid">${mine.map(p=>`<div class="tile" data-id="${p.id}"><video src="${url(p)}#t=0.5" preload="metadata" muted playsinline></video><div class="m"><div class="t">${esc(p.caption||'Video không tiêu đề')}</div><div class="sub">♥ ${p.likes.length} · 💬 ${p.comments.length}</div></div></div>`).join('')}</div>`:'<div class="empty">Bạn chưa đăng video nào.</div>');
+    $('#cp').onclick=()=>{draft={};tab('new')};
+    $('#sv').onclick=()=>{const v=$('#nn').value.trim();if(v){me=v;setName(v);render()}};
+    app.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{cur=+t.dataset.id;tab('watch')});
+  }
+}
+(async()=>{me=getName();await open();if(me)tab('home');else render()})();
+</script>
+</body>
+</html>

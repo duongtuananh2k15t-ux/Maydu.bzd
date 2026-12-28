@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Maydu</title>
+<meta name="claude:search" content="Maydu là mạng xã hội chỉ có video. Nhập tên để vào, xem video của mọi người, đăng video của mình, đăng ký kênh và xem hồ sơ của từng người. Giao diện sáng, thanh điều hướng hình viên thuốc nổi ở dưới cùng.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#121a2c;--mute:#6b7280;--line:#e5e7eb;--dark:#121a2c;--darkink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1322;--card:#182036;--ink:#f1f3f9;--mute:#9aa3b8;--line:#2a3350;--dark:#f1f3f9;--darkink:#0e1322;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1322;--card:#182036;--ink:#f1f3f9;--mute:#9aa3b8;--line:#2a3350;--dark:#f1f3f9;--darkink:#0e1322;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:640px;margin:0 auto;padding:18px 16px}
+h1{font-size:34px;font-weight:800;margin:6px 0 16px;letter-spacing:-.5px}
+h2{font-size:20px;font-weight:800;margin:20px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px}
+.mt{color:var(--mute)}
+.brand{font-weight:800;letter-spacing:2px;color:var(--mute);font-size:15px}
+input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:14px 16px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.btn{border:0;border-radius:18px;padding:15px 20px;font:600 16px "Be Vietnam Pro",sans-serif;background:var(--dark);color:var(--darkink);width:100%;cursor:pointer;margin-top:12px}
+.btn.sm{width:auto;padding:10px 20px;border-radius:999px;margin:0;font-size:15px}
+.btn.ghost,.pill{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.on{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pill{display:inline-block;border-radius:999px;padding:12px 20px;font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer;margin:6px 0}
+.pill input{display:none}
+button:focus-visible,.pill:focus-within,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.x{background:none;border:0;color:var(--ink);font-size:30px;cursor:pointer;padding:4px 10px}
+.top h1{flex:1;text-align:center;margin:0;padding-right:44px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.tab.on{background:var(--dark);color:var(--darkink);border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer}
+.th{aspect-ratio:3/4;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;text-align:center;padding:12px;position:relative}
+.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p .in{padding:10px 12px}
+.p b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.s{font-size:13px;color:var(--mute);margin-top:4px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+.av.big{width:144px;height:144px;font-size:60px;margin:0 auto 14px}
+.who{display:flex;align-items:center;gap:12px;margin:14px 0}
+.who .g{flex:1;min-width:0;cursor:pointer}
+.center{text-align:center}
+.row{display:flex;gap:10px}
+.row input{flex:1}
+.row .btn{margin:0;width:auto}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.player{border-radius:22px;overflow:hidden;aspect-ratio:3/4;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;text-align:center;padding:20px;background:#000}
+.player video{width:100%;height:100%;object-fit:contain}
+.chips{display:flex;gap:14px;overflow-x:auto;padding:4px 0 10px}
+.chip{flex:none;width:72px;text-align:center;font-size:13px;cursor:pointer}
+.chip .av{margin:0 auto 4px;width:56px;height:56px}
+.err{color:#d23b3b;font-size:14px;margin:8px 4px 0}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:999px;box-shadow:0 8px 28px #0003;display:flex;gap:6px;padding:8px;z-index:6;border:1px solid var(--line)}
+nav a{width:68px;height:60px;border-radius:999px;display:grid;place-items:center;color:var(--mute)}
+nav a.on{background:var(--dark);color:var(--darkink)}
+.mb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:12;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #0002}
+.mb[hidden]{display:none}
+.ov{position:fixed;inset:0;background:#0007;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);background:var(--card);color:var(--ink);z-index:21;transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;padding:calc(env(safe-area-inset-top,0px) + 20px) 14px calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.open .ov{opacity:1;pointer-events:auto}
+.open .dr{transform:none;visibility:visible;transition-delay:0s}
+.dr .hd{display:flex;align-items:center;gap:12px;margin:0 8px 14px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;color:var(--ink);font:600 16px "Be Vietnam Pro",sans-serif;padding:14px 12px;border-radius:14px;cursor:pointer;text-align:left}
+.mi:hover,.mi:focus-visible{background:var(--bg)}
+.mi.danger{color:#d23b3b}
+.sep{height:1px;background:var(--line);margin:8px 6px}
+@media (prefers-reduced-motion:reduce){.dr,.ov{transition:none}}
+</style>
+</head>
+<body>
+<button class="mb" id="mb" aria-label="Mở menu" aria-expanded="false" aria-controls="dr" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Menu"></aside>
+<main id="app"></main>
+<nav aria-label="Điều hướng">
+<a href="#home" data-t="home" aria-label="Trang chủ"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></a>
+<a href="#new" data-t="new" aria-label="Đăng video"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></a>
+<a href="#me" data-t="me" aria-label="Hồ sơ"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/></svg></a>
+</nav>
+<script>
+var COLORS=[["#0fa3a3","#3cc7c0"],["#e0457b","#f58f5b"],["#2d6cdf","#7b3ff2"],["#d99a1e","#f2c94c"],["#8a4fd6","#d86be0"],["#0fa37f","#7be0a5"]];
+function col(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;return COLORS[h%COLORS.length]}
+function grad(s){var c=col(s);return"linear-gradient(160deg,"+c[0]+","+c[1]+")"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var name=lsGet("maydu-name",""),subs=lsGet("maydu-subs",{}),likes=lsGet("maydu-likes",{}),pending=null,msg="";
+var FAN={"Bếp Nhà Lan":12400,"Phố Đêm":8300,"Code Cùng Minh":21050,"Mèo Mướp":5600};
+var posts=[
+{id:"p1",u:"Bếp Nhà Lan",cap:"Phở bò tại nhà trong 30 phút",likes:420},
+{id:"p2",u:"Phố Đêm",cap:"Dạo chợ đêm Bến Thành",likes:188},
+{id:"p3",u:"Code Cùng Minh",cap:"Học HTML trong 1 giờ",likes:960},
+{id:"p4",u:"Mèo Mướp",cap:"Mèo lần đầu thấy tuyết",likes:1530},
+{id:"p5",u:"Bếp Nhà Lan",cap:"Bánh flan mềm mịn",likes:301},
+{id:"p6",u:"Code Cùng Minh",cap:"JavaScript cho người mới",likes:712},
+{id:"p7",u:"Mèo Mướp",cap:"Mèo và hộp giấy",likes:640},
+{id:"p8",u:"Phố Đêm",cap:"Quán cà phê lúc 2 giờ sáng",likes:95}];
+function isMe(u){return u===name}
+function cnt(u){return posts.filter(function(p){return p.u===u}).length}
+function fans(u){return(FAN[u]||0)+(subs[u]?1:0)}
+function av(u,big){return'<div class="av'+(big?' big':'')+'" style="background:'+grad(u)+'">'+esc(u.charAt(0).toUpperCase())+'</div>'}
+function thumb(p){return'<div class="th" style="background:'+grad(p.id)+'">'+(p.src?'<video src="'+p.src+'" muted playsinline preload="metadata"></video>':'▶ '+esc(p.cap))+'</div>'}
+function pcard(p){return'<div class="p" data-go="v-'+p.id+'">'+thumb(p)+'<div class="in"><b>'+esc(p.cap||"Video")+'</b><div class="s">'+esc(p.u)+' · ♥ '+(p.likes+(likes[p.id]?1:0))+'</div></div></div>'}
+function grid(l){return l.length?'<div class="grid">'+l.map(pcard).join("")+'</div>':'<div class="empty">Chưa có video nào.</div>'}
+function subBtn(u){var on=subs[u];return'<button class="btn sm'+(on?' on':'')+'" data-sub="'+esc(u)+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'Đã đăng ký':'Đăng ký')+'</button>'}
+function welcome(){return'<div class="card"><div class="brand">MAYDU</div><h1 style="font-size:36px;margin:6px 0">Chào mừng!</h1><p class="mt" style="font-size:20px;margin:0 0 18px">Nhập tên để bắt đầu xem và đăng video.</p><input type="text" id="nm" placeholder="Tên của bạn" maxlength="24" aria-label="Tên của bạn"><button class="btn" id="go">Vào Maydu</button></div>'}
+var tab="all";
+function home(){var l=tab==="subs"?posts.filter(function(p){return subs[p.u]}):posts;
+var empty=tab==="subs"&&!l.length?'<div class="empty">Bạn chưa đăng ký kênh nào. Mở một video và bấm Đăng ký để video của kênh đó hiện ở đây.</div>':grid(l);
+return'<h1>Maydu</h1><div class="tabs"><button class="tab'+(tab==="all"?' on':'')+'" data-tab="all">Tất cả</button><button class="tab'+(tab==="subs"?' on':'')+'" data-tab="subs">Đã đăng ký</button></div>'+empty}
+function newPost(){return'<div class="top"><button class="x" data-go="home" aria-label="Đóng">×</button><h1>Bài đăng mới</h1></div><textarea id="cap" placeholder="Thêm chú thích..." aria-label="Chú thích"></textarea><div><label class="pill">🎬 Chọn video<input type="file" id="f1" accept="video/*"></label></div><div><label class="pill">📷 Quay video<input type="file" id="f2" accept="video/*" capture="environment"></label></div><div class="mt" id="fn" style="margin:6px 4px">'+(pending?'Đã chọn: '+esc(pending.name):'')+'</div><button class="btn" id="post">Đăng</button><div class="err" id="er">'+esc(msg)+'</div>'}
+function me(){var mine=posts.filter(function(p){return isMe(p.u)}),my=Object.keys(subs).filter(function(u){return subs[u]});
+return'<h1>Hồ sơ</h1><div class="card center">'+av(name,true)+'<h2 style="margin:0;font-size:28px">'+esc(name)+'</h2><div class="mt" style="margin-bottom:14px">Bài đăng ở chế độ công khai</div><div class="row"><input type="text" id="rn" value="'+esc(name)+'" maxlength="24" aria-label="Đổi tên"><button class="btn ghost" id="ren">Đổi tên</button></div><button class="btn" data-go="new">+ Tạo bài đăng</button></div><h2>Kênh đang theo dõi · '+my.length+'</h2>'+(my.length?'<div class="chips">'+my.map(function(u){return'<div class="chip" data-go="u-'+encodeURIComponent(u)+'">'+av(u)+esc(u)+'</div>'}).join("")+'</div>':'<div class="mt">Chưa theo dõi kênh nào.</div>')+'<h2>Video của bạn · '+mine.length+'</h2>'+grid(mine)}
+function user(u){if(isMe(u))return me();var l=posts.filter(function(p){return p.u===u});
+return'<div class="top"><button class="x" data-go="home" aria-label="Quay lại">‹</button></div><div class="card center">'+av(u,true)+'<h2 style="margin:0;font-size:26px">'+esc(u)+'</h2><div class="mt" data-cnt="'+esc(u)+'" style="margin:4px 0 14px">'+fans(u)+' người đăng ký · '+l.length+' video</div>'+subBtn(u)+'</div><h2>Video</h2>'+grid(l)}
+function watch(id){var p=posts.filter(function(x){return x.id===id})[0];if(!p)return home();var c=p.cap?esc(p.cap):"Video";
+var pl=p.src?'<div class="player"><video src="'+p.src+'" controls playsinline autoplay></video></div>':'<div class="player" style="background:'+grad(p.id)+'">▶<br>'+esc(p.cap)+'</div>';
+return'<div class="top"><button class="x" data-go="home" aria-label="Quay lại">‹</button></div>'+pl+'<h2 style="margin-bottom:4px">'+c+'</h2><div class="who"><span data-go="u-'+encodeURIComponent(p.u)+'" style="cursor:pointer">'+av(p.u)+'</span><div class="g" data-go="u-'+encodeURIComponent(p.u)+'"><b>'+esc(p.u)+'</b><div class="s" data-cnt="'+esc(p.u)+'">'+fans(p.u)+' người đăng ký</div></div>'+(isMe(p.u)?'':subBtn(p.u))+'</div><button class="btn ghost sm" data-like="'+p.id+'" aria-pressed="'+(likes[p.id]?'true':'false')+'">'+(likes[p.id]?'♥':'♡')+' '+(p.likes+(likes[p.id]?1:0))+'</button>'}
+function route(){var h=(location.hash||"#home").slice(1),i=h.indexOf("-"),k=i<0?h:h.slice(0,i),id=i<0?"":decodeURIComponent(h.slice(i+1)),t="home",out;
+if(!name){document.getElementById("app").innerHTML=welcome();setNav("");bindWelcome();return}
+if(k==="new"){out=newPost();t="new"}else if(k==="me"){out=me();t="me"}else if(k==="v"){out=watch(id);t=""}else if(k==="u"){out=user(id);t=isMe(id)?"me":""}else out=home();
+document.getElementById("app").innerHTML=out;setNav(t);if(k==="new")bindNew();if(k==="me"||(k==="u"&&isMe(id)))bindMe();window.scrollTo(0,0)}
+function setNav(t){document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.t===t)})}
+function bindWelcome(){var b=document.getElementById("go"),n=document.getElementById("nm");function go(){var v=n.value.trim();if(!v){n.focus();return}name=v;lsSet("maydu-name",name);location.hash="home";route();updMenu()}b.onclick=go;n.onkeydown=function(e){if(e.key==="Enter")go()}}
+function bindNew(){function pick(e){var f=e.target.files[0];if(f){pending=f;msg="";document.getElementById("fn").textContent="Đã chọn: "+f.name;document.getElementById("er").textContent=""}}
+document.getElementById("f1").onchange=pick;document.getElementById("f2").onchange=pick;
+document.getElementById("post").onclick=function(){var cap=document.getElementById("cap").value.trim();
+if(!pending){document.getElementById("er").textContent="Chọn hoặc quay một video trước khi đăng.";return}
+posts.unshift({id:"m"+Date.now(),u:name,cap:cap,likes:0,src:URL.createObjectURL(pending)});pending=null;msg="";location.hash="me"}}
+function bindMe(){document.getElementById("ren").onclick=function(){var v=document.getElementById("rn").value.trim();if(!v)return;posts.forEach(function(p){if(p.u===name)p.u=v});name=v;lsSet("maydu-name",name);route()}}
+document.addEventListener("click",function(e){var el=e.target.closest("[data-sub]");
+if(el){e.stopPropagation();var u=el.dataset.sub;if(subs[u])delete subs[u];else subs[u]=1;lsSet("maydu-subs",subs);
+el.classList.toggle("on",!!subs[u]);el.textContent=subs[u]?"Đã đăng ký":"Đăng ký";el.setAttribute("aria-pressed",subs[u]?"true":"false");
+document.querySelectorAll("[data-cnt]").forEach(function(c){if(c.dataset.cnt===u)c.textContent=fans(u)+" người đăng ký"+(c.textContent.indexOf("video")>0?" · "+cnt(u)+" video":"")});return}
+el=e.target.closest("[data-like]");if(el){var id=el.dataset.like,p=posts.filter(function(x){return x.id===id})[0];if(likes[id])delete likes[id];else likes[id]=1;lsSet("maydu-likes",likes);el.setAttribute("aria-pressed",likes[id]?"true":"false");el.textContent=(likes[id]?"♥":"♡")+" "+(p.likes+(likes[id]?1:0));return}
+el=e.target.closest("[data-tab]");if(el){tab=el.dataset.tab;route();return}
+el=e.target.closest("[data-go]");if(el){location.hash=el.dataset.go}});
+var MENU=[["home","🏠","Trang chủ"],["subs","📺","Video đã đăng ký"],["me","👤","Hồ sơ của tôi"],["new","➕","Đăng video mới"]];
+var th=lsGet("maydu-theme","");if(th)document.documentElement.dataset.theme=th;
+function updMenu(){document.getElementById("mb").hidden=!name}
+function openMenu(){var d=document.getElementById("dr");d.innerHTML='<div class="hd">'+av(name)+'<div><b>'+esc(name)+'</b><div class="s">Bài đăng công khai</div></div></div>'+MENU.map(function(m){return'<button class="mi" data-m="'+m[0]+'"><span aria-hidden="true">'+m[1]+'</span>'+m[2]+'</button>'}).join("")+'<div class="sep"></div><button class="mi" data-m="theme"><span aria-hidden="true">🌓</span>Đổi giao diện sáng/tối</button><button class="mi" data-m="rename"><span aria-hidden="true">✏️</span>Đổi tên</button><div class="sep"></div><button class="mi danger" data-m="out"><span aria-hidden="true">🚪</span>Đăng xuất</button>';document.body.classList.add("open");document.getElementById("mb").setAttribute("aria-expanded","true");d.querySelector(".mi").focus()}
+function closeMenu(back){document.body.classList.remove("open");var b=document.getElementById("mb");b.setAttribute("aria-expanded","false");if(back)b.focus()}
+function toHome(t){tab=t;if(!location.hash||location.hash==="#home")route();else location.hash="home"}
+document.addEventListener("click",function(e){var t=e.target;
+if(t.closest("#mb")){document.body.classList.contains("open")?closeMenu(true):openMenu();return}
+if(t.closest("#ov")){closeMenu(true);return}
+var m=t.closest("[data-m]");if(!m)return;var k=m.dataset.m;closeMenu();
+if(k==="home")toHome("all");else if(k==="subs")toHome("subs");else if(k==="me"||k==="new")location.hash=k;
+else if(k==="theme"){var cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=nx;lsSet("maydu-theme",nx)}
+else if(k==="rename"){location.hash="me";route();var r=document.getElementById("rn");if(r){r.focus();r.select()}}
+else if(k==="out"){name="";lsSet("maydu-name","");updMenu();location.hash="home";route()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("open"))closeMenu(true)});
+window.addEventListener("hashchange",route);route();updMenu();
+</script>
+</body>
+</html>
